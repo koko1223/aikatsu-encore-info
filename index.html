@@ -161,6 +161,33 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 .hidden-by-filter{display:none!important}
 .empty{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:14px;margin:14px 0}
 .empty.show{display:block}
+
+/* fold: collapsible long text */
+.fx>summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.fx>summary::-webkit-details-marker{display:none}
+.fx>summary::marker{content:""}
+.fx>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.fx-toggle .arrow{display:inline-block;transition:transform .2s ease;font-size:11px;line-height:1}
+.fx[open ] .fx-toggle .arrow{transform:rotate(180deg)}
+.fx-toggle .label-close{display:none}
+.fx[open ] .fx-toggle .label-open{display:none}
+.fx[open ] .fx-toggle .label-close{display:inline}
+@media (prefers-reduced-motion:reduce){.fx-toggle .arrow{transition:none}}
+.fx-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface2);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13.5px;color:var(--accent);margin-top:10px}
+.fx-sum .fx-toggle{color:var(--accent)}
+.fx[open ]>.fx-sum{margin-bottom:10px}
+.fx-sum-sm{padding:5px 10px;font-size:12.5px;margin-top:6px}
+.fx-sumline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fx-sumline .badges{flex:1 1 100%}
+.fx-sumline h2,.fx-sumline h3{flex:1 1 auto;margin-bottom:0}
+.urgent .fx-toggle{color:var(--red)}
+.alert .fx-toggle{color:var(--amber)}
+.meta-fold{flex:1 1 100%}
+.meta-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1.5px solid var(--accent);border-radius:999px;padding:5px 6px 5px 16px;font-weight:700;font-size:13.5px;color:var(--accent)}
+.meta-open{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.foot-fold{margin-top:14px}
+.foot-fold p{margin:6px 0}
 </style>
 </head>
 <body>
@@ -168,9 +195,14 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 
 <h1>アイカツ<span class="star">！</span>アンコール<br>イベント・販売・配布情報</h1>
 <p class="subtitle">データカードダス『アイカツ！アンコール』（バンダイ）まとめ</p>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">このページについて詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p class="lead">2026年10月8日(木)に全国のアミューズメント施設などで順次稼働開始したアーケードカードゲームの、イベント・販売（在庫・関連商品）・配布（キャンペーン・特典カード）情報を、公式発表を優先して整理しました。TVアニメ『アイカツ！』アンコール放送は10月9日(金)より毎週金曜18:25〜テレ東系で放送中です。</p>
+</details>
 <div class="meta">
 <span class="pill">調査時点：<strong>2026年12月4日</strong></span>
+<details class="fx meta-fold">
+<summary><span>最近の更新・お知らせ（14件）</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
+<div class="meta-open">
 <span class="pill">2026年12月3日付で<strong>公式NEWS 018「ちゃお2027年2月号ふろく」が新規掲載</strong>されました。雑誌<strong>「ちゃお2027年2月号」は2026年12月28日(月)発売・820円（税込）</strong>で、付録としてアイカツ！カード<strong>EP-076 N「ピンクパレードベスト&スカート」が1枚</strong>付きます</span>
 <span class="pill">2026年12月2日付で<strong>公式NEWS 011「２弾特集♪」が更新</strong>され、2弾のコーデ（ローズボンボンコーデ／トロピカルバスケットコーデなど）と「アンコールレア」の案内が追加されました（2弾稼働日は<strong>2026年12月17日(木)</strong>のまま）</span>
 <span class="pill">2026年12月2日付 公式NEWS 016で<strong>新しい店頭配布キャンペーン『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン）を発表</strong>（<strong>2026年12月19日(土)開始</strong>、対象カードは EP-041 R レジェンダリーチェックリボン）</span>
@@ -186,9 +218,11 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <span class="pill">1弾 登場アイドル：総勢11名</span>
 <span class="pill">稼働場所 確認：<strong>広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ</strong>（広島30店・37台／山口10店・14台／合計40店・51台）</span>
 </div>
+</details>
+</div>
 
-<div class="urgent" role="note">
-<h2>⚠ 【重要】マイページを使うには、11月11日(水)11:00の更新までに「メールアドレス」と「住所」の設定が必要です</h2>
+<details class="urgent fx" role="note">
+<summary class="fx-sumline"><h2>⚠ 【重要】マイページを使うには、11月11日(水)11:00の更新までに「メールアドレス」と「住所」の設定が必要です</h2><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年11月10日に公式サイトで発表されたお知らせです。<strong>2026年11月11日(水) 午前11:00の更新以降</strong>、マイページを利用するためには、連携している<strong>バンダイナムコIDに「メールアドレス」と「お住まいの住所」が登録されていること</strong>が必須になります。対象は<strong>すべてのマイページ会員</strong>です。</p>
 <ul>
 <li><strong>設定が終わっていないと、更新後はマイページに入れなくなります。</strong>設定が済むまでの間は利用できないため、更新前か、できるだけ早めに済ませておくのがおすすめです。</li>
@@ -197,32 +231,32 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>こどもアカウントの場合は、保護者の方が手続きを行います。</strong></li>
 </ul>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/014.php" target="_blank" rel="noopener">公式NEWS 014（マイページに関する重要なお知らせ、2026年11月10日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
-</div>
+</details>
 
-<div class="alert" role="note">
-<h2>⚠ まず押さえたい4つの訂正・注意点</h2>
+<details class="alert fx" role="note">
+<summary class="fx-sumline"><h2>⚠ まず押さえたい4つの訂正・注意点</h2><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <ul>
 <li><strong>ゲーム内イベント「きかんげんていライブ！」は「終了」ではありません。</strong>当初は10月15日〜11月4日と発表されましたが、公式サイトが後に「開催期間：未定（現状の稼働状況を鑑み、開催日程を未定）」へ変更。11月5日時点でも新日程の発表はなく、<strong>日程未定・続報待ち</strong>が正確な状態です。10月8日時点のメディア記事は当初日程のままなのでご注意ください。</li>
 <li><strong>カード在庫は「解消した」とは公式に発表されていません。</strong>公式は追加出荷・増産中（10月9日）、追加生産を進めている段階（11月2日公式X）で、店舗ごとに再入荷→再開→再完売が繰り返されています。</li>
 <li><strong>購入制限は全国一律ではありません。</strong>料金（1プレイ100円／カード1枚）は公式仕様ですが、追加購入の上限や交代制は店舗ごとに違います。</li>
 <li><strong>第2弾の稼働日は2026年12月17日(木)と発表されました。</strong>2026年11月26日付で公式NEWS 011「アイカツ！アンコール ２弾特集♪」が更新され、稼働日が決まりました（当初は「稼働決定」までの発表で、開始日は未発表でした）。</li>
 </ul>
-</div>
+</details>
 
 <div class="facts">
-<div class="fact"><div class="k">ちゃお2027年2月号 ふろく（公式NEWS 018・2026年12月3日掲載）</div><div class="v">2026年12月28日(月)発売</div><div class="n">雑誌「ちゃお2027年2月号」は820円（税込）。付録としてアイカツ！カード EP-076 N「ピンクパレードベスト&スカート」が1枚付きます</div></div>
+<div class="fact"><div class="k">ちゃお2027年2月号 ふろく（公式NEWS 018・2026年12月3日掲載）</div><div class="v">2026年12月28日(月)発売</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>雑誌「ちゃお2027年2月号」は820円（税込）。付録としてアイカツ！カード EP-076 N「ピンクパレードベスト&スカート」が1枚付きます</details></div></div>
 <div class="fact"><div class="k">一番くじちょこっと 発売日</div><div class="v">2026年12月10日(木)</div><div class="n">1回550円（税込）</div></div>
 <div class="fact"><div class="k">プレゼントキャンペーン 第4弾</div><div class="v">11月13日(金)〜</div><div class="n">EP-030 スターライト学園ブーツ配布開始</div></div>
 <div class="fact"><div class="k">たまごっちコラボ特典 第1弾</div><div class="v">11月21日(土)〜</div><div class="n">対象デバイス購入者に先着配布</div></div>
-<div class="fact"><div class="k">オフィシャルストア店頭配布キャンペーン</div><div class="v">12月1日(火)〜12月31日(木)</div><div class="n">秋葉原・京都・名古屋のオフィシャルストアでカード配布。対象カードは EP-039 R／EP-040 R</div></div>
-<div class="fact"><div class="k">プロモーションカードリスト更新</div><div class="v">2026年11月25日</div><div class="n">計8枚を新規公開（EP-023 N〜EP-028 N／EP-039 R／EP-040 R）</div></div>
+<div class="fact"><div class="k">オフィシャルストア店頭配布キャンペーン</div><div class="v">12月1日(火)〜12月31日(木)</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>秋葉原・京都・名古屋のオフィシャルストアでカード配布。対象カードは EP-039 R／EP-040 R</details></div></div>
+<div class="fact"><div class="k">プロモーションカードリスト更新</div><div class="v">2026年11月25日</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>計8枚を新規公開（EP-023 N〜EP-028 N／EP-039 R／EP-040 R）</details></div></div>
 <div class="fact"><div class="k">アイカツフォン アンコール</div><div class="v">11月28日(土)</div><div class="n">13,200円（税込）・カード3枚付き</div></div>
-<div class="fact"><div class="k">2弾 稼働日（公式NEWS 011・2026年12月2日更新）</div><div class="v">2026年12月17日(木)</div><div class="n">稼働日は変わらず2026年12月17日(木)。2026年12月2日の更新で、2弾のコーデとして「ローズボンボンコーデ」「トロピカルバスケットコーデ」などが紹介され、「アンコールレア」カードはアンコールステージで特別なポーズが見られることが案内されました。今後も2弾のカードが公式サイトや公式Xで順次紹介される予定です。2弾カードリストも2026年12月2日に公開され、現時点で24枚が掲載されています</div></div>
-<div class="fact"><div class="k">『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン・公式NEWS 016）</div><div class="v">2026年12月19日(土)〜</div><div class="n">対象カードは EP-041 R レジェンダリーチェックリボン（橋本環奈さんが目印）。店の人に声をかけて受け取る形で、1人1枚のみ、配布数に限りがありなくなり次第終了、一部店舗では実施なし</div></div>
-<div class="fact"><div class="k">橋本環奈さんコラボレーションカード2弾（公式NEWS 002・2026年12月2日更新）</div><div class="v">2026年12月2日発表</div><div class="n">新しいカードは E2-11 R レジェンダリーチェックセットアップ と E2-12 R レジェンダリーチェックローファー</div></div>
-<div class="fact"><div class="k">たまごっちコラボ 2弾ドレス（公式NEWS 010・2026年12月2日更新）</div><div class="v">2026年12月2日紹介</div><div class="n">「たまごっちランドコーデ」（Pink Landがテーマ）と「たまごっちプラネッツコーデ」（Neon Planetsがテーマ）が紹介され、ほかにもコラボカードが登場予定と案内されました</div></div>
-<div class="fact"><div class="k">予告プロモーションビデオ公開（公式NEWS一覧・2026年11月30日発表）</div><div class="v">2026年11月30日</div><div class="n">「登場アイドルの紹介♪第6弾」が公開され、『アイカツスターズ！』のアイドルたちが登場することが伝えられています。具体的なアイドル名など詳しい内容はビデオ本編でご確認ください</div></div>
-<div class="fact"><div class="k">稼働場所（公式 取扱店舗一覧・広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認）</div><div class="v">広島30店・山口10店</div><div class="n">合計40店舗・51台。広島県は2026年12月6日13:33ごろの確認で、店舗数の増減はなく30店のままですが、「namcoイオンモール広島府中店」（広島県安芸郡府中町大須2-1-1 イオンモール広島府中3F）の台数が2台から1台に減り、30店・38台から30店・37台になりました（-1台）。新しく掲載された店舗も、掲載がなくなった店舗もなく、他の29店の台数に変化はありません。台数が減った理由は公式には示されていません。あわせて、広島県すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。山口県は2026年12月5日12:03ごろの確認で、「アミパラ下関駅南店」（1台）と「サープラ山口あそびタウン」（1台）の掲載がなくなり、12店・16台から10店・14台になりました（-2店・-2台）。新しく掲載された店舗はなく、掲載がなくなった理由は公式には示されていません。あわせて、山口県すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。市町村別は、広島県が広島市18店・三原市3店・呉市1店・尾道市1店・廿日市市2店・東広島市3店・安芸郡府中町2店（福山市は0店）、山口県が下松市2店・下関市1店・光市1店・周南市1店・宇部市1店・山陽小野田市1店・柳井市1店・防府市2店（山口市は0店）です。状態の内訳は、広島県が「排出されるカード：1弾」6台、「排出されるカード：-」1台、「カード切れ停止中」1台、「オフライン」29台、山口県が「排出されるカード：1弾」4台、「排出されるカード：-」0台、「カード切れ停止中」0台、「オフライン」10台で、合計では「排出されるカード：1弾」10台、「排出されるカード：-」1台、「カード切れ停止中」1台、「オフライン」39台です。広島県でオンラインの店は、namcoフジグラン三原店（2台全台）、モーリーファンタジー三原店（1台）、モーリーファンタジーf 広島祇園店（2台のうち2台目）、プラサカプコン広島店（1台）、namcoフジグラン東広島店（2台のうち1台目）の5店（いずれも「排出されるカード：1弾」の台がある店）と、フジグラン高陽（1台、「排出されるカード：-」）の合わせて6店です。アピナ広島アルパーク店（1台）は「カード切れ停止中」です。それ以外の広島県の23店は全台「オフライン」です。なお、前回（2026年12月6日10:36ごろ）からは、namcoフジグラン東広島店の1台目が「オフライン」から「排出されるカード：1弾」に、アピナ広島アルパーク店が「排出されるカード：1弾」から「カード切れ停止中」に変わっています。山口県でオンラインの店は、アミュージアム周南店（1台）、モーリーファンタジー光店（1台）、PALO防府店（2台全台）の3店です。それ以外の山口県の7店は全台「オフライン」です。広島県・山口県とも、一覧はオンラインの店を先にし、その後にオンラインではない店を公式掲載順に並べています。確認時点の表示で、状態は変わります。行く前に公式で確認してください。下の「稼働場所」タブに全店掲載。出典：公式サイトの取扱店舗一覧（広島県）／公式サイト取扱店舗一覧（山口県）</div></div>
+<div class="fact"><div class="k">2弾 稼働日（公式NEWS 011・2026年12月2日更新）</div><div class="v">2026年12月17日(木)</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>稼働日は変わらず2026年12月17日(木)。2026年12月2日の更新で、2弾のコーデとして「ローズボンボンコーデ」「トロピカルバスケットコーデ」などが紹介され、「アンコールレア」カードはアンコールステージで特別なポーズが見られることが案内されました。今後も2弾のカードが公式サイトや公式Xで順次紹介される予定です。2弾カードリストも2026年12月2日に公開され、現時点で24枚が掲載されています</details></div></div>
+<div class="fact"><div class="k">『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン・公式NEWS 016）</div><div class="v">2026年12月19日(土)〜</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>対象カードは EP-041 R レジェンダリーチェックリボン（橋本環奈さんが目印）。店の人に声をかけて受け取る形で、1人1枚のみ、配布数に限りがありなくなり次第終了、一部店舗では実施なし</details></div></div>
+<div class="fact"><div class="k">橋本環奈さんコラボレーションカード2弾（公式NEWS 002・2026年12月2日更新）</div><div class="v">2026年12月2日発表</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>新しいカードは E2-11 R レジェンダリーチェックセットアップ と E2-12 R レジェンダリーチェックローファー</details></div></div>
+<div class="fact"><div class="k">たまごっちコラボ 2弾ドレス（公式NEWS 010・2026年12月2日更新）</div><div class="v">2026年12月2日紹介</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>「たまごっちランドコーデ」（Pink Landがテーマ）と「たまごっちプラネッツコーデ」（Neon Planetsがテーマ）が紹介され、ほかにもコラボカードが登場予定と案内されました</details></div></div>
+<div class="fact"><div class="k">予告プロモーションビデオ公開（公式NEWS一覧・2026年11月30日発表）</div><div class="v">2026年11月30日</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>「登場アイドルの紹介♪第6弾」が公開され、『アイカツスターズ！』のアイドルたちが登場することが伝えられています。具体的なアイドル名など詳しい内容はビデオ本編でご確認ください</details></div></div>
+<div class="fact"><div class="k">稼働場所（公式 取扱店舗一覧・広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認）</div><div class="v">広島30店・山口10店</div><div class="n"><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>合計40店舗・51台。広島県は2026年12月6日13:33ごろの確認で、店舗数の増減はなく30店のままですが、「namcoイオンモール広島府中店」（広島県安芸郡府中町大須2-1-1 イオンモール広島府中3F）の台数が2台から1台に減り、30店・38台から30店・37台になりました（-1台）。新しく掲載された店舗も、掲載がなくなった店舗もなく、他の29店の台数に変化はありません。台数が減った理由は公式には示されていません。あわせて、広島県すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。山口県は2026年12月5日12:03ごろの確認で、「アミパラ下関駅南店」（1台）と「サープラ山口あそびタウン」（1台）の掲載がなくなり、12店・16台から10店・14台になりました（-2店・-2台）。新しく掲載された店舗はなく、掲載がなくなった理由は公式には示されていません。あわせて、山口県すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。市町村別は、広島県が広島市18店・三原市3店・呉市1店・尾道市1店・廿日市市2店・東広島市3店・安芸郡府中町2店（福山市は0店）、山口県が下松市2店・下関市1店・光市1店・周南市1店・宇部市1店・山陽小野田市1店・柳井市1店・防府市2店（山口市は0店）です。状態の内訳は、広島県が「排出されるカード：1弾」6台、「排出されるカード：-」1台、「カード切れ停止中」1台、「オフライン」29台、山口県が「排出されるカード：1弾」4台、「排出されるカード：-」0台、「カード切れ停止中」0台、「オフライン」10台で、合計では「排出されるカード：1弾」10台、「排出されるカード：-」1台、「カード切れ停止中」1台、「オフライン」39台です。広島県でオンラインの店は、namcoフジグラン三原店（2台全台）、モーリーファンタジー三原店（1台）、モーリーファンタジーf 広島祇園店（2台のうち2台目）、プラサカプコン広島店（1台）、namcoフジグラン東広島店（2台のうち1台目）の5店（いずれも「排出されるカード：1弾」の台がある店）と、フジグラン高陽（1台、「排出されるカード：-」）の合わせて6店です。アピナ広島アルパーク店（1台）は「カード切れ停止中」です。それ以外の広島県の23店は全台「オフライン」です。なお、前回（2026年12月6日10:36ごろ）からは、namcoフジグラン東広島店の1台目が「オフライン」から「排出されるカード：1弾」に、アピナ広島アルパーク店が「排出されるカード：1弾」から「カード切れ停止中」に変わっています。山口県でオンラインの店は、アミュージアム周南店（1台）、モーリーファンタジー光店（1台）、PALO防府店（2台全台）の3店です。それ以外の山口県の7店は全台「オフライン」です。広島県・山口県とも、一覧はオンラインの店を先にし、その後にオンラインではない店を公式掲載順に並べています。確認時点の表示で、状態は変わります。行く前に公式で確認してください。下の「稼働場所」タブに全店掲載。出典：公式サイトの取扱店舗一覧（広島県）／公式サイト取扱店舗一覧（山口県）</details></div></div>
 </div>
 
 <details class="monitor">
@@ -410,35 +444,42 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">公開中・2026年11月30日発表</span><span class="badge b-src">公式</span></div>
 <h3>予告プロモーションビデオ「登場アイドルの紹介♪第6弾」が公開 ― 『アイカツスターズ！』のアイドルたちが登場</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発表日：</strong>2026年11月30日（公式NEWS一覧の先頭に掲載された新しい発表です）</p>
 <p>『アイカツスターズ！』のアイドルたちが登場することを伝える、予告のプロモーションビデオ（登場アイドルの紹介♪第6弾）が公開されました。ビデオで紹介される具体的なアイドル名などの詳しい内容は、ビデオ本編でご確認ください。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月30日確認）／<a href="https://youtu.be/1i9SozQYvZA" target="_blank" rel="noopener">YouTube動画（予告プロモーションビデオ「登場アイドルの紹介♪第6弾」）</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後・11月26日開始</span><span class="badge b-src">公式</span><span class="badge b-src">ゲーム</span></div>
 <h3>期間限定イベントモード「はじまるよ♪アイカツ！アンコール」</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年11月26日(木)〜<strong>1弾稼働終了まで</strong>（2026年11月20日付の公式ニュースで発表された期間限定イベントモードです）</p>
 <p><strong>内容：</strong>期間限定で遊べるイベントモードです。イベントステージは「AIKATSU！×AIKATSU！」「Du-Du-Wa DO IT!!」「SHINING LINE*」の3つから選んで遊べます。</p>
 <p><strong>ポイントでもらえるプレゼント：</strong>イベントステージで合計ポイントをためると、段階的にプレゼントがもらえます。20ポイントから1000ポイントまでの段階式で、マイキャラパーツ（かみがた）やアイドルプレート、アンコールアピール（限定ポーズ）などが用意されています。1000ポイントを超えた分は、100ポイントごとにアイドルランクのけいけんちが+100されます。</p>
 <p><strong>初クリアでもらえるプレゼント：</strong>対象のアンコールステージを初めてクリアしたときにも、難易度に応じてマイキャラパーツ（めのいろ・かみのいろ・かみがた）やアイドルプレートがもらえます。</p>
 <div class="note"><strong>注意：</strong>プレゼントの受け取りにはアイカツパスが必要です。あわせて、公式「マイキャラパーツいちらん」も2026年11月20日に更新され、このイベントでもらえるパーツが載りました。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/013.php" target="_blank" rel="noopener">公式NEWS 013（はじまるよ♪アイカツ！アンコール、2026年11月20日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/001.php" target="_blank" rel="noopener">公式 1弾特集ページ</a>（2026年11月20日更新）／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">重要なお知らせ・2026年11月19日</span><span class="badge b-src">公式</span><span class="badge b-src">ゲーム</span></div>
 <h3>1弾カード増産のお知らせ</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発表日：</strong>2026年11月19日(木)（分類：ゲーム／重要なお知らせ）</p>
 <p>1弾のカードが足りず、遊びたくても遊べない状態が続いていることについて、運営からお詫びがありました。</p>
 <p>運営によると、1弾が動き始めて以降、カードを増やすことを最優先に進めてきたとのことです。その結果、<strong>11月下旬以降は、各店舗へのカードの供給が少しずつ安定していく見込み</strong>だと発表されました。</p>
 <p>あわせて、カードがいつ入るかといった入荷の状況を、各店舗へ直接問い合わせることは控えてほしいと、協力のお願いも出ています。行く前には、公式サイトや各店舗の案内で最新の状況を確認してください。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/015.php" target="_blank" rel="noopener">公式NEWS 015（1弾カード増産のお知らせ、2026年11月19日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月19日）</p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">開催中</span><span class="badge b-src">公式</span></div>
 <h3>１弾ボーナスキャンペーン（けいけんち2倍／ファン数2倍）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年11月20日(金)〜<strong>1弾稼働終了まで</strong>（2026年11月13日付の公式ニュースで発表され、2026年11月20日に開始した限定キャンペーンです）</p>
 <p><strong>内容：</strong>アイカツパスを使って期間中にリズムゲームをプレイすると、ボーナスが付くキャンペーンです。内容は次の2つで、開催期間はどちらも同じです。</p>
 <ul>
@@ -447,59 +488,73 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <div class="note"><strong>注意：</strong>ボーナスの対象は、100円でリズムゲームをプレイした後に獲得する経験値・ファン数のみです。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/001.php" target="_blank" rel="noopener">公式 1弾特集ページ</a>（2026年11月20日更新）／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月13日掲載）</p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後・11月12日開始</span><span class="badge b-src">公式</span></div>
 <h3>期間限定イベントモード「新登場アイドルとアイカツ！」</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年11月12日(木)〜<strong>1弾稼働終了まで</strong>（2026年11月10日付の公式ニュースで追加された情報です）</p>
 <p><strong>内容：</strong>期間限定で遊べるイベントモードです。イベントステージを最後までクリアすると、新登場のメエちゃん、パリンちゃん、たいむちゃんの3人と、「じゆうにアイカツ！モード」でも自由に遊べるようになります。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/001.php" target="_blank" rel="noopener">公式 1弾特集ページ</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後・11月12日開始</span><span class="badge b-src">公式</span></div>
 <h3>アイカツ！スタンプ「みならいアイドルおうえん！アイカツ！スタンプ」</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年11月12日(木)〜<strong>1弾稼働終了まで</strong>（2026年11月10日付の公式ニュースで追加された、稼働記念のスタンプです）</p>
 <p><strong>内容・報酬：</strong>アイカツパスを使って遊ぶと、1プレイごとにスタンプが1つもらえます。スタンプを最後まで集めると、限定のマイキャラパーツや「こっそりえがお」ポーズがもらえます。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式NEWS 004</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月10日掲載）</p>
+</details>
 </article>
 
 <article class="card" data-status="tbd">
 <div class="badges"><span class="badge b-tbd">日程未定</span><span class="badge b-src">公式</span></div>
 <h3>「きかんげんていライブ！」内イベント『新登場アイドルとアイカツ！』</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <div class="warnbox"><strong>当初の日程（2026年10月15日〜11月4日）は撤回されています。</strong>公式「1弾特集」（10月14日版）で開催期間は「未定」に変更され、「※現状の稼働状況を鑑み、開催日程を未定とさせていただいております」と明記。11月5日時点の公式NEWS（最新11月2日）にも新しい日程の発表はありません。</div>
 <p><strong>当初発表の内容：</strong>期間限定イベント「きかんげんていライブ！」を最後までクリアすると、データカードダスシリーズ初登場の『アイカツアカデミー！』の真未夢メエ・和央パリン・凛堂たいむが「じゆうにアイカツ！モード」でプレイ可能になる、とされていました（2026年10月8日 バンダイのプレスリリース）。</p>
 <p><strong>内容・報酬・参加条件（公式「ゲームモードのしょうかい」）：</strong>期間限定のイベントモード。イベントステージで遊ぶと新登場アイドルに出会え、限定のマイキャラパーツ、ポーズをゲットできます。<strong>アイカツパスを使用せずにプレイした場合はアイドルやプレゼントは獲得できません</strong>（実質、アイカツパス／デジタルアイカツパスが参加・報酬獲得の条件）。イベントのランキングはアイカツパス使用で自動参加（公式FAQ）。</p>
 <p class="src">出典：<a href="https://prtimes.jp/main/html/rd/p/000000208.000035829.html" target="_blank" rel="noopener">バンダイ プレスリリース（PR TIMES）</a>／<a href="https://dcd.aikatsu.com/encore/news/001.php" target="_blank" rel="noopener">公式 1弾特集</a>／<a href="https://dcd.aikatsu.com/encore/game/mode.php" target="_blank" rel="noopener">ゲームモードのしょうかい</a>／<a href="https://dcd.aikatsu.com/encore/faq/" target="_blank" rel="noopener">公式FAQ</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">開催中</span><span class="badge b-src">公式</span></div>
 <h3>1弾 アイカツ！スタンプ</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年10月8日(木)〜<strong>1弾稼働終了まで</strong></p>
 <p><strong>内容・報酬：</strong>アイカツパスを使って遊ぶと1プレイごとにスタンプをゲット。スタンプを最後まで集めると限定のマイキャラパーツがもらえます。</p>
 <p class="src">出典（2026年10月22日告知）：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式NEWS 004</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">開催中</span><span class="badge b-src">公式</span></div>
 <h3>ハロウィン アイカツ！スタンプ</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>開催期間：</strong>2026年10月24日(土)〜<strong>1弾稼働終了まで</strong></p>
 <p><strong>内容・報酬：</strong>スタンプを最後まで集めると限定マイキャラパーツや、ハロウィンアイカツ！スタンプverの「ねこ」ポーズをゲットできます。</p>
 <p class="src">出典（2026年10月22日告知）：<a href="https://dcd.aikatsu.com/encore/news/004.php" target="_blank" rel="noopener">公式NEWS 004</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">公開中</span><span class="badge b-src">公式</span></div>
 <h3>ランキング公開</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>公式NEWSで2026年10月9日に「1弾 ハイスコアランキング」「通年ランキング」を公開。詳細は公式NEWS一覧で確認できます。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後・12月17日稼働</span><span class="badge b-src">公式</span></div>
 <h3>データカードダス『アイカツ！アンコール 2弾』― 稼働日は2026年12月17日(木)</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>稼働日：2026年12月17日(木)</strong>（変わらず）。2026年11月26日付で公式NEWS 011「アイカツ！アンコール ２弾特集♪」が更新され、2弾の稼働日が決まりました（2弾の稼働自体は2026年11月2日に公式サイトで発表されていました）。その後、<strong>2026年12月2日付で公式NEWS 011が再び更新</strong>され、2弾の内容紹介が追加されました。</p>
 <ul>
 <li><strong>キービジュアル：</strong>描きおろしの<strong>大空あかり</strong>が目印として紹介されています。</li>
@@ -512,39 +567,48 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <p>公式X（11月2日）でも同様に「詳細は今後本アカウント、公式HPにて順次公開予定」「現在稼働中の1弾についてもカードの追加生産を進めている」と発信されています。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/011.php" target="_blank" rel="noopener">公式NEWS 011（アイカツ！アンコール ２弾特集♪、2026年12月2日更新）</a>／<a href="https://dcd.aikatsu.com/encore/news/010.php" target="_blank" rel="noopener">公式NEWS 010（たまごっちコラボ）</a>／<a href="https://buzzweet.com/photo-tweet/5/" target="_blank" rel="noopener">公式X投稿の転載まとめ</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">稼働中</span><span class="badge b-src">公式</span></div>
 <h3>アイカツ！オフィシャルストアで稼働開始</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年10月8日(木)より「アイカツ！オフィシャルストア」全店（秋葉原・京都・名古屋）で『アイカツ！アンコール』が稼働開始。これに伴い旧作DCD『アイカツ！』『アイカツオンパレード！』の設置は2026年10月4日(日)閉店時間をもって<strong>終了</strong>しました。</p>
 <div class="note">11月5日時点で、稼働開始後に新たに発表された全国規模のリアル体験会・店頭イベントの公式告知は、公式NEWS一覧では確認できませんでした（店舗単位の待機列・稼働案内は各店ページ／Xで随時）。</div>
 <p class="src">出典：<a href="https://bandainamco-am.co.jp/official_shop/aikatsu/topics/2026091801.html" target="_blank" rel="noopener">バンダイナムコアミューズメント告知</a></p>
+</details>
 </article>
 
 <article class="card" data-status="end">
 <div class="badges"><span class="badge b-end">終了</span><span class="badge b-cancel">一部中止</span><span class="badge b-src">公式（ちゃお／小学館）</span></div>
 <h3>「ちゃお ぎゅぎゅっとツアー2026」試遊・カード先行配布</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>『アイカツ！アンコール』の最新筐体で試遊でき、カードの先行配布も実施（来場者へのカードプレゼントの案内あり）。各コーナーの体験は中学生以下が対象でした。</p>
 <ul>
 <li><strong>開催済み（終了）：</strong>2026年7月19日(日) 愛媛県・イオンモール今治新都市／7月26日(日) 福岡県・イオンモール大牟田</li>
 <li><strong>中止：</strong>8月9日(日) 大阪府・イオンモール堺鉄砲町／8月16日(日) 愛知県・イオンモール常滑／8月23日(日) 宮城県・イオンモール名取。小学館が2026年7月31日に、イオンモール側からの開催中止要請を受けて中止と発表。</li>
 </ul>
 <p class="src">出典：<a href="https://ciao.shogakukan.co.jp/topics/204888/" target="_blank" rel="noopener">ちゃお公式</a>／<a href="https://www.shogakukan.co.jp/news/477546" target="_blank" rel="noopener">小学館 中止告知</a></p>
+</details>
 </article>
 
 <article class="card" data-status="end">
 <div class="badges"><span class="badge b-end">終了</span><span class="badge b-src">公式（バンダイ）＋メディア</span></div>
 <h3>「TOKYOおもちゃショー2026」バンダイブース出展</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>稼働開始前に一足早く体験試遊ができ、今後発売予定の関連アイテムを展示。一般日（パブリックデー）2026年8月29日(土)・30日(日)には来場プレゼント「アイカツ！始めようセット」を1人1セット配布（なくなり次第終了）。ビジネスデーは8月27日・28日でした。</p>
 <p class="src">出典：<a href="https://www.bandai.co.jp/toyshow/" target="_blank" rel="noopener">バンダイ おもちゃショー特設</a>／<a href="https://gamebiz.jp/news/431830" target="_blank" rel="noopener">gamebiz</a></p>
+</details>
 </article>
 
 <article class="card" data-status="end">
 <div class="badges"><span class="badge b-end">終了</span><span class="badge b-src">公式（プレミアムバンダイ案内）</span></div>
 <h3>オールアイカツ！ストリーミングアワー（アンコール放送連動）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年10月7日(水) 20:00〜21:30終了予定で配信。ライブビューイングをnamco TOKYO（東京都新宿区歌舞伎町1-29-1 東急歌舞伎町タワー3階）で実施、チケット無料（1ドリンク購入制・税込550円〜）。内容はアンコール放送記念のドレスブランド大投票、スペシャルステージなど。DCD筐体イベントではありませんが、放送連動のリアルイベントとして記載します。</p>
 <p class="src">出典：<a href="https://p-bandai.jp/contents/allaikatsu-streaming" target="_blank" rel="noopener">プレミアムバンダイ案内</a></p>
+</details>
 </article>
 <div class="empty" data-empty>この状態に当てはまる項目は、このタブにはありません。</div>
 </section>
@@ -556,13 +620,16 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">基本仕様</span><span class="badge b-src">公式</span></div>
 <h3>カード（第1弾）の基本仕様</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>1プレイ<strong>100円</strong>でゲームがスタートし、カードを1枚ゲットできます。カードのみの購入も1枚100円。売場は全国の玩具店・百貨店・量販店の玩具売場、アミューズメント施設など。登場アイドルは1弾で総勢11名です。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/faq/" target="_blank" rel="noopener">公式FAQ</a>／<a href="https://prtimes.jp/main/html/rd/p/000000208.000035829.html" target="_blank" rel="noopener">バンダイ プレスリリース</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-tbd">解消時期は未発表</span><span class="badge b-src">公式＋メディア＋SNS</span></div>
 <h3>在庫状況の経緯（10月8日〜11月4日）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <ol class="tl">
 <li><span class="d">2026年10月8日（公式）</span><p>全国で順次稼働開始。各地で行列。</p></li>
 <li><span class="d">10月9日（メディア）</span><p>稼働2日目にして各地で「カード切れ」。池袋・新宿などの店舗では追加カードが来るまで「カード排出なし」で稼働する店舗や、「1プレイ交代」をお願いする店舗が出現。</p></li>
@@ -573,11 +640,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ol>
 <div class="note"><strong>現在の状況まとめ（11月5日時点）：</strong>公式から「増産分が全国に行き渡った／在庫問題が解消した」という発表はありません。公式サイトには店舗ごとの稼働可否を確認できる「あそべるお店」検索があり、来店前の確認手段として公式が案内しています。店舗SNSでは「カード完売のため稼働停止」「再入荷・稼働再開し次第お知らせ」「次回入荷は未定」と告知されるのが通例です。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/009.php" target="_blank" rel="noopener">公式 在庫状況について</a>／<a href="https://www.inside-games.jp/article/2026/10/09/189009.html" target="_blank" rel="noopener">インサイド（カード切れ報道）</a>／<a href="https://search.yahoo.co.jp/realtime/search/matome/4448c56306c943d2bbb52140df2a41c7-1792046700" target="_blank" rel="noopener">店舗公式Xの集約（Yahoo!リアルタイム検索まとめ）</a>／<a href="https://buzzweet.com/photo-tweet/5/" target="_blank" rel="noopener">公式X投稿の転載まとめ</a>／<a href="https://bandainamco-am.co.jp/game_center/loc/kawasaki/NEWS/aikatsu-encore_Qline.html" target="_blank" rel="noopener">namcoラゾーナ川崎店ページ</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">店舗ごとに異なる</span><span class="badge b-src">公式（店舗）＋メディア＋SNS</span></div>
 <h3>購入制限・プレイ制限（全国一律の公式制限はなし）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <ul>
 <li><strong>namcoラゾーナ川崎店（公式店舗情報・2026年11月4日更新）：</strong>1プレイでカード1枚払い出し、追加購入は「+10枚」まで可能（最大11枚）。「カードを買う」モードを選んだ場合は続けて遊べず席を立って並び直し。1プレイ後は並び直して再プレイ可能。</li>
 <li><strong>メディア報道：</strong>稼働直後から「1プレイ交代」をお願いする店舗が出ています。</li>
@@ -585,11 +654,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <div class="note">枚数は店舗・入荷状況で変わるため、全国共通ルールとしては扱えません。行く店舗の案内を事前にご確認ください。</div>
 <p class="src">出典：<a href="https://bandainamco-am.co.jp/game_center/loc/kawasaki/NEWS/aikatsu-encore_Qline.html" target="_blank" rel="noopener">namcoラゾーナ川崎店</a>／<a href="https://www.inside-games.jp/article/2026/10/09/189009.html" target="_blank" rel="noopener">インサイド</a>／<a href="https://search.yahoo.co.jp/realtime/search/matome/4448c56306c943d2bbb52140df2a41c7-1792046700" target="_blank" rel="noopener">店舗公式Xの集約</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2026年12月10日発売</span><span class="badge b-src">公式（BANDAI SPIRITS）</span></div>
 <h3>一番くじちょこっと アイカツ！アンコール〜めざせ☆最高のステージ！〜</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発売日：</strong>店頭販売 2026年12月10日(木)より順次発売予定／オンライン販売 同日17:00より販売開始予定。<strong>価格：</strong>1回550円（税込）。<strong>取扱店：</strong>一番くじONLINE、一番くじ公式ショップ。なくなり次第終了。</p>
 <p><strong>全ラインナップ（2026年11月2日に全公開）：</strong></p>
 <ul>
@@ -601,11 +672,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>ダブルチャンスキャンペーン：</strong>オリジナルマルチバインダー＆カード★バッグチャームのセットが抽選で30セット。期間は発売日〜2027年3月末日。</li>
 </ul>
 <p class="src">出典：<a href="https://1kuji.com/products/aikatsu8" target="_blank" rel="noopener">一番くじ倶楽部（公式）</a>／<a href="https://www.inside-games.jp/article/2026/11/02/190256.html" target="_blank" rel="noopener">インサイド（全ラインナップ報道）</a>／公式プロモーションカードリスト（D賞付属カード EP-023 N〜EP-028 N、2026年11月25日確認）／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月25日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2027年2月末発売</span><span class="badge b-src">公式</span></div>
 <h3>アイカツ！アンコール ドレスアップコレクション</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発売：</strong>2027年2月末予定。<strong>価格：</strong>330円（税込）。『アイカツ！アンコール』で使えるカードが入ったカードパックです。</p>
 <ul>
 <li><strong>内容：</strong>1パックにアイカツ！カード3枚入り。全51種収録予定（N18種・R15種・PR12種・ER3種・パラレルデザインカード3種、パラレルカードを含みます）。</li>
@@ -613,27 +686,33 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>販売場所：</strong>全国の玩具売り場・アミューズメント施設など。一部店舗では取り扱いがなく、一部地域では発売日が異なる場合があります。</li>
 </ul>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS 012／公式NEWS一覧</a>（2026年11月13日掲載）</p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2027年1月18日発売</span><span class="badge b-src">公式（NEWS 007・2026年11月24日掲載）</span></div>
 <h3>Lil’Carry アイカツ！ パフュームハンド</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発売日：</strong>2027年1月18日(月)。<strong>価格：</strong>1,430円（税込）。<strong>発売元：</strong>株式会社バンダイ。2026年11月24日掲載の公式NEWS 007「『アイカツ！アンコール』関連商品を更新♪」で、新しい関連商品として案内されたハンドクリームです（掲載情報は2026年11月24日時点）。</p>
 <p>オーロラキスコーデとゴスマジックコーデをイメージしたデザインのハンドクリームチューブで、ドレスを思わせる羽のチャームが付いています。バッグやポーチに付けて持ち運べるタイプで、香りと保湿成分が特徴として案内されています。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/007.php" target="_blank" rel="noopener">公式NEWS 007（『アイカツ！アンコール』関連商品を更新♪、2026年11月24日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2026年12月28日発売</span><span class="badge b-src">公式（NEWS 018・2026年12月3日掲載）</span></div>
 <h3>ちゃお2027年2月号（付録カード付き）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発売日：</strong>2026年12月28日(月)。<strong>価格：</strong>820円（税込）。2026年12月3日に公式NEWS 018「ちゃお2027年2月号ふろく」で案内された雑誌です。</p>
 <p>この号には付録としてアイカツ！カードが1枚付きます。付録カードは <strong>EP-076 N「ピンクパレードベスト&スカート」</strong>です。付録カードの詳しい内容は、下の「配布・特典」タブにもまとめています。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/018.php" target="_blank" rel="noopener">公式NEWS 018（ちゃお2027年2月号ふろく、2026年12月3日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2027年4月下旬発売予定</span><span class="badge b-src">公式（NEWS 017・2026年11月27日発表）</span></div>
 <h3>アイカツ！アンコール カードホルダー</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>発売：</strong>2027年4月下旬予定。2026年11月27日に公式NEWS 017で発表された新しいグッズです。カードホルダー1個と、オリジナルデザインのアイカツ！カード1枚がセットになっています。</p>
 <ul>
 <li><strong>中身の仕組み：</strong>ホルダーもカードも全8種で、ホルダーとカードの組み合わせはあらかじめ決まっている固定の組み合わせです。買うまで中身が分からないブラインドパッケージ仕様です。</li>
@@ -642,11 +721,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>店頭での取り扱い：</strong>全国の玩具売り場やアミューズメント施設などでも取り扱われる予定です（一部店舗を除く）。</li>
 </ul>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/017.php" target="_blank" rel="noopener">公式NEWS 017（2026年11月27日発表）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">関連商品</span><span class="badge b-src">公式（NEWS 007・2026年11月24日更新分を含む）</span></div>
 <h3>関連商品の発売日・価格一覧</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <div class="tblwrap"><table>
 <thead><tr><th>商品</th><th>発売日</th><th>価格（税込）</th><th>備考</th></tr></thead>
 <tbody>
@@ -663,21 +744,26 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </tbody>
 </table></div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/007.php" target="_blank" rel="noopener">公式NEWS 007（『アイカツ！アンコール』関連商品を更新♪、2026年11月24日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>／<a href="https://www.bandai.co.jp/catalog/item.php?jan_cd=4582770134674000" target="_blank" rel="noopener">バンダイ商品ページ（カードファイル）</a>／<a href="https://www.famitsu.com/article/202610/92512" target="_blank" rel="noopener">ファミ通（しまむら価格詳細）</a>／<a href="https://toy.bandai.co.jp/ja/item/01_21043/" target="_blank" rel="noopener">バンダイ商品ページ（アイカツフォン）</a>／<a href="https://www.bandai.co.jp/catalog/item.php?jan_cd=4582770144246000" target="_blank" rel="noopener">バンダイ商品ページ（ぺたしきしーる）</a>／<a href="https://dcd.aikatsu.com/encore/news/017.php" target="_blank" rel="noopener">公式NEWS 017（カードホルダー、2026年11月27日発表）</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">通販・2次受付中（11月5日時点の一覧掲載）</span><span class="badge b-src">公式（プレミアムバンダイ）</span></div>
 <h3>アイカツ！アンコール 入学セット</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>価格：</strong>7,260円（税込）。「アイカツ！アンコールを始めるのに最適なスペシャルなアイテム」としてプレミアムバンダイで予約販売。予約開始は2026年10月7日。早くも10月9日には<strong>2次受付（2027年3月発送分）</strong>の予約が開始されており、1次分は短期間で受付を終えたことがうかがえます（2次は11月5日時点も一覧に掲載）。</p>
 <div class="note">※商品詳細ページがアクセス拒否（403）で開けなかったため、セット内容の内訳と1次分の発送月は未確認です。</div>
 <p class="src">出典：<a href="https://p-bandai.jp/carddas/news-list-0/" target="_blank" rel="noopener">プレミアムバンダイ カードダス新着</a>／<a href="https://p-bandai.jp/carddas/a0009/b0018/" target="_blank" rel="noopener">プレミアムバンダイ 商品一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">受付中</span><span class="badge b-src">公式通販の掲載情報</span></div>
 <h3>ゲームモデル BIGホロ缶バッジ 1弾</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>全11種、880円。プレミアムバンダイ「アイカツ！スタイル」で2026年10月27日13時より受付開始（プレミアムバンダイ新着一覧の検索結果で確認）。</p>
 <p class="src">出典：<a href="https://p-bandai.jp/aikatsu-style/" target="_blank" rel="noopener">プレミアムバンダイ「アイカツ！スタイル」</a></p>
+</details>
 </article>
 <div class="empty" data-empty>この状態に当てはまる項目は、このタブにはありません。</div>
 </section>
@@ -689,6 +775,7 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">配布中〜第4弾は今後</span><span class="badge b-src">公式</span></div>
 <h3>「アイカツ！はじめよう プレゼントキャンペーン」（店頭無料配布）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>1弾稼働開始記念。全国の対象店舗で、お店の人に<strong>「アイカツ！カードください！」と声をかける</strong>ともらえます。<strong>配布は1人1枚のみ</strong>、配布数に限りがあり<strong>なくなり次第終了</strong>、一部実施していない店舗があります。</p>
 <div class="tblwrap"><table>
 <thead><tr><th>弾</th><th>カード</th><th>配布開始日</th><th>状態（11月5日時点）</th></tr></thead>
@@ -701,11 +788,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </table></div>
 <div class="note"><strong>年齢条件の注意：</strong>公式ページの注記には「小学生以下・年齢制限なし」が併記されており、店舗の運用では<strong>「年齢制限なし」枠と「小学生以下限定」枠の2区分</strong>で在庫が管理されています（namcoラゾーナ川崎店の配布表がこの2列構成）。一部メディア・ブログが「対象は小学生以下」とだけ伝えているのは不完全で、実際は店舗・区分によって異なります。店舗ごとにどちらの枠をどう配るかの統一ルールは公式に明示されていません。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/003.php" target="_blank" rel="noopener">公式 プレゼントキャンペーン</a>／<a href="https://bandainamco-am.co.jp/game_center/loc/kawasaki/NEWS/aikatsu-encore_Qline.html" target="_blank" rel="noopener">namcoラゾーナ川崎店（店舗在庫の例）</a>／<a href="https://www.famitsu.com/article/202610/90353" target="_blank" rel="noopener">ファミ通（稼働初日報道）</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後：2026年12月19日(土)開始</span><span class="badge b-src">公式（NEWS 016）</span></div>
 <h3>『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年12月2日付の公式NEWS 016で発表された、2弾の新しい店頭配布キャンペーンです。<strong>2026年12月19日(土)から開始</strong>されます。</p>
 <ul>
 <li><strong>対象カード：</strong><strong>EP-041 R レジェンダリーチェックリボン</strong>（橋本環奈さんが目印）</li>
@@ -713,11 +802,13 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>制限：</strong><strong>1人1枚のみ</strong>。配布数に限りがあり、<strong>なくなり次第終了</strong>します。<strong>一部店舗では実施がありません</strong>。</li>
 </ul>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/016.php" target="_blank" rel="noopener">公式NEWS 016（『レジェンダリーチェックリボン』プレゼントキャンペーン、2026年12月2日確認）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年12月2日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">コラボ全体像</span><span class="badge b-src">公式</span></div>
 <h3>橋本環奈さんコラボカードの全体像</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>橋本環奈さんはレジェンドコラボパートナーに就任（2014年のスペシャルコラボパートナーに続く就任）。1弾のゲーム内で登場するコラボコーデは3点で揃います。<strong>2026年12月2日付で公式NEWS 002が更新され、コラボレーションカード2弾が発表されました</strong>（下記）。</p>
 <ul>
 <li><strong>E1-51 PR レジェンダリールージュドレス</strong>：1弾の通常排出カード（プレイ／カード購入で入手）</li>
@@ -730,19 +821,23 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <div class="note">つまり、ティアラを逃すとコーデが揃わない構造になっています。なお、2弾の店頭配布キャンペーンの対象カード EP-041 R レジェンダリーチェックリボン（橋本環奈さんが目印）については、すぐ上の『レジェンダリーチェックリボン』プレゼントキャンペーンの項目をご覧ください。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/002.php" target="_blank" rel="noopener">公式NEWS 002 橋本環奈コラボレーション情報（2026年12月2日更新）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年12月2日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">実施中</span><span class="badge b-src">公式</span></div>
 <h3>アイカツパス（学生証／セーブカード）の店頭配布</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>アイカツパスは店頭での配布やグッズ同梱で入手可能。店頭分が無くても、公式マイページからスマートフォンで使える<strong>デジタルアイカツパスを無料で作成</strong>できます。</p>
 <p>店舗例：namcoラゾーナ川崎店では10月8日配布分が在庫なしになった後、<strong>11月4日(水)〜再配布され在庫あり（○）</strong>となっています（同店11月4日更新表）。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/faq/" target="_blank" rel="noopener">公式FAQ</a>／<a href="https://bandainamco-am.co.jp/game_center/loc/kawasaki/NEWS/aikatsu-encore_Qline.html" target="_blank" rel="noopener">namcoラゾーナ川崎店</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">今後：11月21日〜／11月28日〜</span><span class="badge b-src">公式</span></div>
 <h3>たまごっちパラダイス コラボカード購入特典（2弾コラボドレス紹介・2026年12月2日更新）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>特典カード：EP-042 PR たまごっちパラダイスカチューシャ</strong>（カード裏面のコードで、たまごっちパラダイス側のコラボアイテム「スタンドマイク」もアンロック可能）。デザイン違いカードは2弾でも収録予定で、この特典カードは稼働中の1弾から使用可能です。</p>
 <ul>
 <li><strong>キャンペーン第1弾：2026年11月21日(土)〜</strong>『Tamagotchi Paradise』対象デバイス購入者に先着で、コラボカード＋「たまラボステッカー」をプレゼント。各キャンペーンにつき1人1枚まで、なくなり次第終了。</li>
@@ -750,18 +845,22 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <p><strong>2弾のコラボドレス紹介（2026年12月2日更新）：</strong>公式NEWS 010が2026年12月2日付で更新され、2弾で登場するコラボドレスとして<strong>「たまごっちランドコーデ」（Pink Landがテーマ）</strong>と<strong>「たまごっちプラネッツコーデ」（Neon Planetsがテーマ）</strong>が紹介されました。ほかにもコラボカードが登場予定と案内されています。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/010.php" target="_blank" rel="noopener">公式NEWS 010（2026年12月2日更新）</a>／<a href="https://tamagotchi-official.com/jp/series/paradise/news/01_1820/" target="_blank" rel="noopener">たまごっち公式</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年12月2日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">実施中・なくなり次第終了</span><span class="badge b-src">公式（バンダイナムコアミューズメント）</span></div>
 <h3>アイカツ！オフィシャルストア 購入特典</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年10月8日〜、アイカツ！オフィシャルストア（秋葉原・京都・名古屋の3店舗）で、<strong>1会計税込2,000円購入ごとにストア限定デザインのアイカツ！カード（全3種）からランダムで1枚</strong>配布（1会計最大10枚まで）。無くなり次第配布終了です。</p>
 <p class="src">出典：<a href="https://bandainamco-am.co.jp/official_shop/aikatsu/topics/2026091803.html" target="_blank" rel="noopener">バンダイナムコアミューズメント告知</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2026年12月1日(火)〜12月31日(木)</span><span class="badge b-src">公式（NEWS 007関連商品ページ・2026年11月25日時点版）</span></div>
 <h3>アイカツ！オフィシャルストア 店頭配布キャンペーン</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>秋葉原・京都・名古屋のバンダイナムコ Cross Store「アイカツ！オフィシャルストア」で、アイカツ！カードが店頭でもらえるキャンペーンが開催されます。</p>
 <ul>
 <li><strong>開催期間：</strong>2026年12月1日(火)〜12月31日(木)</li>
@@ -770,22 +869,26 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <div class="note"><strong>配布条件について：</strong>もらうための条件などの細部は、公式NEWS 007関連商品ページの本文では確認できませんでした。推測では書かず、参加の前に公式の案内で最新の内容をご確認ください。</div>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/007.php" target="_blank" rel="noopener">公式NEWS 007関連商品ページ（2026年11月25日時点版で掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>／公式プロモーションカードリスト（EP-039 R／EP-040 R、2026年11月25日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2026年11月25日更新</span><span class="badge b-src">公式（プロモーションカードリスト）</span></div>
 <h3>プロモーションカードリスト更新（2026年11月25日）― 計8枚を新規公開</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年11月25日の更新で、公式プロモーションカードリストに計8枚が新たに掲載されました。入手方法ごとに分けると、次の2グループです。いずれもカード名は公式カードリストのテキストでは確認できないため、番号・レアリティ・入手方法だけを記載します。</p>
 <ul>
 <li><strong>EP-023 N／EP-024 N／EP-025 N／EP-026 N／EP-027 N／EP-028 N（6枚）：</strong>「一番くじちょこっと アイカツ！アンコール ～めざせ☆最高のステージ！～」<strong>D賞（カードケース付属カード）</strong>として入手するカードです。一番くじは2026年12月10日発売・1回550円で、詳しくは「販売・在庫」タブの一番くじの項目にも番号を追記しています。</li>
 <li><strong>EP-039 R／EP-040 R（2枚）：</strong><strong>「アイカツ！オフィシャルストア店頭配布キャンペーン」</strong>（2026年12月1日(火)〜12月31日(木)、秋葉原・京都・名古屋）の入手カードです。詳しくはすぐ上の店頭配布キャンペーンの項目をご覧ください。</li>
 </ul>
 <p class="src">出典：公式プロモーションカードリスト（2026年11月25日確認）／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a>（2026年11月25日確認）／<a href="https://dcd.aikatsu.com/encore/news/007.php" target="_blank" rel="noopener">公式NEWS 007関連商品ページ</a>（2026年11月25日確認）</p>
+</details>
 </article>
 
 <article class="card" data-status="live">
 <div class="badges"><span class="badge b-live">実施中〜2027年1月24日</span><span class="badge b-src">公式（プレミアムバンダイ）</span></div>
 <h3>「アイカツ！スタイル」購入特典“エメラルドコクーンコーデ”</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>紫吹蘭着用の“エメラルドコクーンコーデ”アイカツ！カード全3種が対象です。</p>
 <ul>
 <li><strong>プレミアムバンダイ（通常販売商品）：</strong>2026年10月1日(木)10:00〜<strong>2027年1月24日(日)23:59</strong>の期間、<strong>累計注文金額が税込6,000円達成ごとに3枚1セット</strong>を同梱。</li>
@@ -793,49 +896,59 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 </ul>
 <p>いずれも準備数に限りがあり、なくなり次第終了です。</p>
 <p class="src">出典：<a href="https://p-bandai.jp/contents/aikatsu-card/" target="_blank" rel="noopener">プレミアムバンダイ特典案内</a>／<a href="https://dcd.aikatsu.com/encore/news/007.php" target="_blank" rel="noopener">公式 関連商品紹介</a></p>
+</details>
 </article>
 
 <article class="card" data-status="future">
 <div class="badges"><span class="badge b-future">2026年12月28日発売（付録）</span><span class="badge b-src">公式（NEWS 018・2026年12月3日掲載）</span></div>
 <h3>ちゃお2027年2月号 付録カード</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>雑誌「ちゃお2027年2月号」は<strong>2026年12月28日(月)発売</strong>、<strong>820円（税込）</strong>です。この号の付録として、アイカツ！カードが1枚付きます。</p>
 <ul>
 <li><strong>付録カード：EP-076 N「ピンクパレードベスト&スカート」</strong>（1枚）</li>
 </ul>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/018.php" target="_blank" rel="noopener">公式NEWS 018（ちゃお2027年2月号ふろく、2026年12月3日掲載）</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></p>
+</details>
 </article>
 
 <article class="card" data-status="end">
 <div class="badges"><span class="badge b-end">発売済み（付録）</span><span class="badge b-src">公式</span></div>
 <h3>ちゃお2026年11月号 付録カード</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>2026年10月2日(金)発売、790円（税込）。付録としてアイカツ！カード2枚（<strong>EP-037 N エンブレムつきセーラーマリントップス＆スカート／EP-038 N ブルーワークブーツ</strong>）が付属。小学館のプレスリリースによれば付録は紙版のみで、電子版には付きません。</p>
 <p class="src">出典：<a href="https://dcd.aikatsu.com/encore/news/006.php" target="_blank" rel="noopener">公式NEWS 006</a>／<a href="https://www.jiji.com/jc/article?k=000003894.000013640&g=prt" target="_blank" rel="noopener">小学館プレスリリース（時事ドットコム）</a></p>
+</details>
 </article>
 
 <article class="card" data-status="end">
 <div class="badges"><span class="badge b-end">終了</span><span class="badge b-src">メディア（実施主体はセブン‐イレブン）</span></div>
 <h3>セブン‐イレブン「カード＋シール付きインデックス」プレゼント</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>期間：2026年10月8日(木)10:00〜10月21日(水)（終了）</strong>。なくなり次第終了でした。</p>
 <p><strong>条件：</strong>対象のグリコのお菓子（全10商品）を<strong>一度に3個購入</strong>すると、オリジナル「アイカツ！アンコールカード／シール付きインデックス」1セット（全6種、ガーリーデビルコーデ／モンスターキャットコーデ系）をプレゼント。<strong>各店先着18セット（各種3セット）</strong>。</p>
 <div class="note">※セブン‐イレブン公式キャンペーンページでも同内容が告知されていたことを検索結果で確認しましたが、公式ページのURLが確認できなかったため、ここではメディア出典で記載しています。</div>
 <p class="src">出典：<a href="https://premium.gamepedia.jp/hobby/archives/270190" target="_blank" rel="noopener">premium.gamepedia</a></p>
+</details>
 </article>
 
 <article class="card" data-status="tbd">
 <div class="badges"><span class="badge b-tbd">確認できず</span><span class="badge b-src">公式NEWS・検索範囲</span></div>
 <h3>SNSキャンペーンについて</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>公式X（@aikatsu_dcd）のフォロー＆リポストなどでカードがもらえるSNSプレゼントキャンペーンは、2026年11月5日時点で公式NEWS・検索範囲では<strong>確認できませんでした</strong>（公式Xは情報発信とHP更新告知が中心です）。</p>
+</details>
 </article>
 <div class="empty" data-empty>この状態に当てはまる項目は、このタブにはありません。</div>
 </section>
 
 <!-- ============ SHOPS ============ -->
 <section class="panel" id="panel-shops">
-<div class="sec-head"><h2>稼働場所（広島県・山口県）</h2><p>公式サイトの取扱店舗一覧の結果（広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認）の全店一覧。広島県・山口県とも、オンラインの店から順に並べています</p></div>
+<div class="sec-head"><h2>稼働場所（広島県・山口県）</h2></div>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>公式サイトの取扱店舗一覧の結果（広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認）の全店一覧。広島県・山口県とも、オンラインの店から順に並べています</details>
 
-<div class="shopbox">
-<div class="badges"><span class="badge b-live">公式 取扱店舗一覧で確認</span><span class="badge b-src">公式</span></div>
-<h3>この一覧の見方（表示形式が変わりました）</h3>
+<details class="shopbox fx">
+<summary class="fx-sumline"><div class="badges"><span class="badge b-live">公式 取扱店舗一覧で確認</span><span class="badge b-src">公式</span></div>
+<h3>この一覧の見方（表示形式が変わりました）</h3><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>出典は公式サイトの<a href="https://dcd.aikatsu.com/encore/shoplist/" target="_blank" rel="noopener">取扱店舗一覧</a>です。公式の表示形式が変わり、これまでの店舗ごとの「排出カード」表示ではなく、<strong>台（筐体）ごとに状態が表示される</strong>ようになりました。状態は次の4種類です。「排出されるカード：1弾」（オンラインで、その台から出るカードが1弾と表示されているもの）、「排出されるカード：-」（オンラインだが、排出カードの表示が「-」のもの）、「カード切れ停止中」（カード切れのため停止中と表示されているもの）、「オフライン」（確認時点でその台がオフラインと表示されているもの）です。この状態は公式サイトでも一定時間ごとに更新されるもので、時間帯によって変わります。<strong>広島県は2026年12月6日13:33ごろ、山口県は2026年12月5日12:03ごろ確認時点の公式表示を転記したもので、確認時点の表示で、状態は変わります。行く前に公式で確認してください。</strong>今回の確認では、合計51台のうち「排出されるカード：1弾」と表示された台は10台、「排出されるカード：-」と表示された台は1台、「カード切れ停止中」と表示された台は1台、それ以外の39台は「オフライン」表示でした。</p>
 <p><strong>並び順について：</strong>広島県・山口県とも、一覧では<strong>オンラインの店から順に並べています</strong>。ここでいうオンラインの店とは、1台でも「排出されるカード」表示の台がある店のことです。オンラインの店の中では、「排出されるカード：1弾」が出る店を先に、「排出されるカード：-」の店を後にしています。その下にオンラインではない店（オフラインの店と「カード切れ停止中」の店）が続き、それらの店同士の順番は公式掲載順のままです。状態は台ごとに「1台目：〜」「2台目：〜」の形で書いています。モーリーファンタジーf 広島祇園店とモーリーファンタジー広島祇園店は、公式一覧では別々の店舗として掲載されています。1つの店舗にまとめず、両方を載せています。なお、フジグラン高陽は以前は namcoフジグラン高陽店とは別々の店舗として公式一覧に掲載されていましたが、2026年11月28日14:03ごろの確認で掲載がなくなり、その後2026年12月6日10:36ごろの確認で再び掲載されました。namcoフジグラン高陽店も別の店舗として掲載されています。フジグランナタリーも、namcoゆめタウン廿日市店とは別の店舗として掲載されています。2026年12月4日17:03ごろの確認では、広島県で「福山メトロポリス」（広島県福山市一文字町24-1 福山コロナワールド、1台）の掲載がなくなり、広島県は28店・36台から27店・35台になりました。これで福山市は2店から1店になりました。掲載がなくなった理由は公式には示されていません。続いて17:34ごろの確認では、「namcoフジグラン三原店」（広島県三原市円一町１－１－７ フジグラン三原）の台数が2台から1台に減り（残る1台の状態は「オフライン」）、広島県は27店・35台から27店・34台になりました。店舗の追加・削除はなく、市町村別の店舗数も変わりません。台数が減った理由は公式には示されていません。続いて2026年12月4日18:33ごろの確認では、「GiGO LECT広島」（広島県広島市西区扇二丁目1番45号 LECT2F、1台、オフライン）の掲載がなくなり、「タイトーステーションフジグラン神辺店」（広島県福山市神辺町新道上字2-10-26 フジグラン神辺3階）の台数が2台から1台に減り（残る1台の状態は「オフライン」）、広島県は27店・34台から26店・32台になりました（-1店・-2台）。これで広島市は16店から15店になりました。新しく掲載された店舗はなく、残る店舗の店名・住所・台数に変化はありません。掲載がなくなった理由・台数が減った理由は公式には示されていません。続いて2026年12月4日21:33ごろの確認では、「モーリーファンタジー広島府中店」（広島県安芸郡府中町大須2-1-1 イオンモール広島府中3階、1台、カード切れ停止中）が新しく掲載され、広島県は26店・32台から27店・33台になりました（+1店・+1台）。これで安芸郡府中町は1店から2店になりました。掲載がなくなった店舗はなく、他の店舗の台数に変化はありません。掲載が増えた理由は公式には示されていません。また、広島県の状態の内訳は「排出されるカード：1弾」7台、「排出されるカード：-」1台、「カード切れ停止中」3台、「オフライン」22台で、オンラインの店はタイトーFステーションゆめタウンみゆき、モーリーファンタジーf 広島祇園店、プラサカプコン広島店、タイトーステーション広島本通店、namcoゆめタウン廿日市店、namcoフジグラン東広島店（いずれも「排出されるカード：1弾」の台あり）とフジグラン三原（「排出されるカード：-」）の7店でした。タイトーFステーションゆめタウンみゆきは前回「オフライン」から今回は「排出されるカード：1弾」に、namcoフジグラン東広島店は2台とも「排出されるカード：1弾」に、アミパラ広島店は前回「排出されるカード：1弾」から今回は「オフライン」に変わっています。山口県（2026年12月4日21:03ごろ確認）では、PALO防府店（山口県防府市中央町1-3 イオン防府3階、1台、オフライン）が再び掲載され、山口県は12店・15台から13店・16台になりました（+1店・+1台）。PALO防府店は2026年12月4日16:33ごろの確認で掲載がなくなっていた店舗です。これで防府市は1店から2店になりました。新しく掲載されたその他の店舗はなく、掲載がなくなった店舗もありません。残る店舗の店名・住所・台数に変化はありません。掲載が戻った理由は公式には示されていません。なお、モーリーファンタジー下関店は前回「排出されるカード：1弾」から今回は「オフライン」に、SOYUFamilyGameField防府店は2台のうち1台が「カード切れ停止中」（もう1台は「オフライン」）に変わっていますが、これは台の状態だけの変化です。また、山口県の状態の内訳は「排出されるカード：1弾」3台、「排出されるカード：-」0台、「カード切れ停止中」1台、「オフライン」12台で、オンラインの店はアミュージアム周南店（1台）とnamcoフジグラン宇部店（2台）の2店で、いずれも「排出されるカード：1弾」表示があり、それ以外の11店はオンラインではありませんでした。広島県・山口県とも、一覧はオンラインの店を先に並べ、その後にオンラインではない店を公式掲載順に並べています。続いて今回（2026年12月4日22:33ごろ）の確認では、広島県で「モーリーファンタジー広島府中店」（広島県安芸郡府中町大須2-1-1 イオンモール広島府中3階、2台、全台オフライン）が再び掲載され、山口県で「PALO防府店」（山口県防府市中央町1-3 イオン防府3階、2台、全台オフライン）が再び掲載され、広島県は27店・34台、山口県は13店・17台、合計は40店・51台になりました。2026年12月4日18:33ごろ（広島県）・16:33ごろ（山口県）確認時点の合計38店・47台からは+2店・+4台です。PALO防府店は2026年12月4日16:33ごろの確認で掲載がなくなっていた店舗です。安芸郡府中町は2店、防府市は2店です。新しく掲載されたのはこの2店だけで、残る店舗の店名・住所・台数に変化はありません。掲載が戻った理由は公式には示されていません。また、広島県の状態の内訳は「排出されるカード：1弾」3台、「排出されるカード：-」0台、「カード切れ停止中」3台、「オフライン」28台で、オンラインの店はモーリーファンタジーf 広島祇園店（2台のうち1台が「排出されるカード：1弾」、もう1台はカード切れ停止中）、プラサカプコン広島店、タイトーステーション広島本通店の3店でした。山口県の状態の内訳は「排出されるカード：1弾」3台、「排出されるカード：-」0台、「カード切れ停止中」1台、「オフライン」13台で、オンラインの店はアミュージアム周南店とnamcoフジグラン宇部店（2台全台「排出されるカード：1弾」）の2店でした。続いて今回（2026年12月5日11:03ごろ、山口県）の確認では、「サープラ下関長府あそびタウン」（山口県下関市ゆめタウン1-1、1台）の掲載がなくなり、山口県は13店・17台から12店・16台になりました。広島県は変更がなく27店・34台のままのため、合計は39店・50台になりました。これで下関市は3店から2店になりました。新しく掲載された店舗はなく、掲載がなくなった理由は公式には示されていません。山口県の状態の内訳は「排出されるカード：1弾」3台、「排出されるカード：-」0台、「カード切れ停止中」1台、「オフライン」12台で、オンラインの店はモーリーファンタジー光店（1台）とPALO防府店（2台、全台「排出されるカード：1弾」）の2店です。出典：公式サイトの取扱店舗一覧（広島県・山口県）</p>
 <p><strong>2026年12月5日12:03ごろの確認（山口県）：</strong>山口県で「アミパラ下関駅南店」（1台）と「サープラ山口あそびタウン」（1台）の掲載がなくなり、山口県は12店・16台から10店・14台になりました。これで下関市は1店に、山口市は0店になりました。掲載がなくなった理由は公式には示されていません。広島県は変更がなく26店・33台（2026年12月5日11:33ごろ確認）のままで、合計は36店・47台になりました。あわせて、山口県すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。広島県の状態の内訳は「排出されるカード：1弾」12台、「排出されるカード：-」0台、「カード切れ停止中」0台、「オフライン」21台で、オンラインの店は9店です。山口県の状態の内訳は「排出されるカード：1弾」4台、「排出されるカード：-」0台、「オフライン」10台で、オンラインの店はアミュージアム周南店、モーリーファンタジー光店、PALO防府店の3店です。確認時点の表示で、状態は変わります。行く前に公式で確認してください。出典：公式サイト取扱店舗一覧（山口県）</p>
@@ -852,7 +965,7 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>合計：40店舗・51台</strong>（状態の内訳：「排出されるカード：1弾」10台／「排出されるカード：-」1台／「カード切れ停止中」1台／「オフライン」39台）</li>
 </ul>
 <div class="note"><strong>行く前に：</strong>公式は「稼働台数・弾数の情報は更新日時時点のもので現在の状態と異なる場合がある」「カード切れ・故障による停止でも過去の更新日に基づく表示の場合がある」と案内し、<strong>稼働状況についての店舗への問い合わせは控えるよう</strong>呼びかけています。最新の表示は公式検索で直接確認できます：<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=34" target="_blank" rel="noopener">広島県の公式検索結果</a>／<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=35" target="_blank" rel="noopener">山口県の公式検索結果</a>。店舗の増減や台数の変化も、見張りの確認対象に入っています。</div>
-</div>
+</details>
 
 <div class="shop-tools" role="search">
 <input type="search" id="shopSearch" placeholder="店名・市町村・住所で絞り込む（例：祇園、下松、イオン）" aria-label="店舗を絞り込む">
@@ -864,7 +977,9 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 
 <div class="shopbox">
 <h3>広島県（30店舗・37台）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る（内訳・並び順・今回の変更内容）</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>広島市18店・三原市3店・呉市1店・尾道市1店・廿日市市2店・東広島市3店・安芸郡府中町2店です（福山市は0店）。広島県の一覧は、オンラインの店を先にし、その中では「1弾」が出る店を先に、「-」の店を後にし、その後にオンラインではない店を公式掲載順に並べています。状態は「1台目：〜」の形で台ごとに表示しています。今回の確認時点の状態の内訳は、「排出されるカード：1弾」6台、「排出されるカード：-」1台、「カード切れ停止中」1台、「オフライン」29台でした（2026年12月6日13:33ごろ確認時点）。オンラインの店は、namcoフジグラン三原店（2台全台が「排出されるカード：1弾」）、モーリーファンタジー三原店（1台）、モーリーファンタジーf 広島祇園店（2台のうち2台目が「排出されるカード：1弾」、1台目は「オフライン」）、プラサカプコン広島店（1台）、namcoフジグラン東広島店（2台のうち1台目が「排出されるカード：1弾」、2台目は「オフライン」）の5店と、「排出されるカード：-」のフジグラン高陽（1台）の合わせて6店です。アピナ広島アルパーク店（1台）は「カード切れ停止中」です。それ以外の23店は全台「オフライン」です。今回の確認（2026年12月6日13:33ごろ）では、店舗数の増減はなく30店のままですが、「namcoイオンモール広島府中店」（広島県安芸郡府中町大須2-1-1 イオンモール広島府中3F）の台数が2台から1台に減り、広島県は30店・38台から30店・37台になりました（-1台）。新しく掲載された店舗も、掲載がなくなった店舗もなく、他の29店の台数に変化はありません。台数が減った理由は公式には示されていません。なお、前回（2026年12月6日10:36ごろ）からは、namcoフジグラン東広島店の1台目が「オフライン」から「排出されるカード：1弾」に、アピナ広島アルパーク店が「排出されるカード：1弾」から「カード切れ停止中」に変わっています。モーリーファンタジーf 広島祇園店とモーリーファンタジー広島祇園店は、公式一覧では別々の店舗として掲載されているため、分けています。フジグラン高陽とnamcoフジグラン高陽店、フジグラン三原とnamcoフジグラン三原店も、それぞれ別の店舗として掲載されています。確認時点の表示で、状態は変わります。行く前に公式で確認してください。出典：公式サイトの取扱店舗一覧（広島県）</p>
+</details>
 <div class="tblwrap"><table>
 <thead><tr><th>店舗名</th><th>住所</th><th>台数</th><th>状態</th><th>地図</th></tr></thead>
 <tbody>
@@ -905,7 +1020,9 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 
 <div class="shopbox">
 <h3>山口県（10店舗・14台）</h3>
+<details class="fx"><summary class="fx-sum"><span class="fx-sum-label">詳しく見る（内訳・並び順・今回の変更内容）</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>下松市2店・下関市1店・光市1店・周南市1店・宇部市1店・山陽小野田市1店・柳井市1店・防府市2店です（山口市は0店）。山口県の一覧は、オンラインの店を先にし、その中では「排出されるカード：1弾」の店を先に、その後にオフラインの店を公式掲載順に並べています。オンラインの店は、アミュージアム周南店（1台）、モーリーファンタジー光店（1台）、PALO防府店（2台、全台「排出されるカード：1弾」）の3店です。それ以外の7店は全台「オフライン」です。状態は台ごとに表示しています。状態の内訳は、「排出されるカード：1弾」4台、「排出されるカード：-」0台、「オフライン」10台です（2026年12月5日12:03ごろ確認時点）。今回の確認（2026年12月5日12:03ごろ）では、「アミパラ下関駅南店」（1台）と「サープラ山口あそびタウン」（1台）の掲載がなくなり、山口県は12店・16台から10店・14台になりました。新しく掲載された店舗はなく、掲載がなくなった理由は公式には示されていません。あわせて、すべての台ごとの状態を、確認時点の公式表示どおりに転記し直しました。2台ある店舗で全台が同じ状態の場合は「全台オフライン」「全台 排出されるカード：1弾」のように書いています。確認時点の表示で、状態は変わります。行く前に公式で確認してください。出典：公式サイト取扱店舗一覧（山口県）（2026年12月5日12:03ごろ確認）。</p>
+</details>
 <div class="tblwrap"><table>
 <thead><tr><th>店舗名</th><th>住所</th><th>台数</th><th>状態</th><th>地図</th></tr></thead>
 <tbody>
@@ -929,31 +1046,31 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <!-- upcoming strip -->
 <div class="sec-head"><h2>これからの予定カレンダー</h2><p>2026年11月5日時点で公式に日付が示されているもの</p></div>
 <div class="cal">
-<div class="calitem"><div class="d">11月11日(水) 11:00</div><div class="t"><strong>マイページの仕様変更：</strong>この更新以降、マイページの利用には連携中のバンダイナムコIDへの「メールアドレス」と「住所」の設定が必須に。未設定だと設定が終わるまでマイページを使えないので、それまでに済ませておくこと（設定はバンダイナムコID公式サイトのアカウント設定から。こどもアカウントは保護者が手続き）。<a href="https://dcd.aikatsu.com/encore/news/014.php" target="_blank" rel="noopener">公式NEWS 014</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></div></div>
-<div class="calitem"><div class="d">11月12日(木)</div><div class="t">イベントモード「新登場アイドルとアイカツ！」開始、「みならいアイドルおうえん！アイカツ！スタンプ」開始（ともに1弾稼働終了まで）</div></div>
+<div class="calitem"><div class="d">11月11日(水) 11:00</div><div class="t"><strong>マイページの仕様変更：</strong><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>この更新以降、マイページの利用には連携中のバンダイナムコIDへの「メールアドレス」と「住所」の設定が必須に。未設定だと設定が終わるまでマイページを使えないので、それまでに済ませておくこと（設定はバンダイナムコID公式サイトのアカウント設定から。こどもアカウントは保護者が手続き）。<a href="https://dcd.aikatsu.com/encore/news/014.php" target="_blank" rel="noopener">公式NEWS 014</a>／<a href="https://dcd.aikatsu.com/encore/news/" target="_blank" rel="noopener">公式NEWS一覧</a></details></div></div>
+<div class="calitem"><div class="d">11月12日(木)</div><div class="t">イベントモード「新登場アイドルとアイカツ！」開始、「みならいアイドルおうえん！アイカツ！スタンプ」開始<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（ともに1弾稼働終了まで）</details></div></div>
 <div class="calitem"><div class="d">11月13日(金)</div><div class="t">プレゼントキャンペーン第4弾開始（EP-030 スターライト学園ブーツ）</div></div>
-<div class="calitem"><div class="d">11月20日(金)</div><div class="t">１弾ボーナスキャンペーン開始（けいけんち2倍／ファン数2倍、ともに1弾稼働終了まで。対象は100円でリズムゲームをプレイした後に獲得する分のみ）</div></div>
+<div class="calitem"><div class="d">11月20日(金)</div><div class="t">１弾ボーナスキャンペーン開始<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（けいけんち2倍／ファン数2倍、ともに1弾稼働終了まで。対象は100円でリズムゲームをプレイした後に獲得する分のみ）</details></div></div>
 <div class="calitem"><div class="d">11月21日(土)</div><div class="t">たまごっちコラボ特典 第1弾開始（対象デバイス購入者・先着）</div></div>
 <div class="calitem"><div class="d">11月23日(月)</div><div class="t">ぺたしきしーるコレクション発売（110円）</div></div>
-<div class="calitem"><div class="d">11月26日(木)</div><div class="t">期間限定イベントモード「はじまるよ♪アイカツ！アンコール」開始（1弾稼働終了まで）</div></div>
+<div class="calitem"><div class="d">11月26日(木)</div><div class="t">期間限定イベントモード「はじまるよ♪アイカツ！アンコール」開始<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（1弾稼働終了まで）</details></div></div>
 <div class="calitem"><div class="d">11月28日(土)</div><div class="t">アイカツフォン アンコール／キャリー／おうえんスターライト発売、たまごっちコラボ特典 第2弾開始</div></div>
-<div class="calitem"><div class="d">11月30日(月)</div><div class="t">予告プロモーションビデオ「登場アイドルの紹介♪第6弾」が公開（『アイカツスターズ！』のアイドルたちが登場することを伝える発表。公式NEWS一覧／<a href="https://youtu.be/1i9SozQYvZA" target="_blank" rel="noopener">YouTube動画</a>）</div></div>
-<div class="calitem"><div class="d">12月1日(火)〜12月31日(木)</div><div class="t">アイカツ！オフィシャルストア店頭配布キャンペーン（秋葉原・京都・名古屋。対象カード EP-039 R／EP-040 R）</div></div>
-<div class="calitem"><div class="d">12月10日(木)</div><div class="t">一番くじちょこっと発売（1回550円、オンラインは17:00〜。D賞付属カードは EP-023 N〜EP-028 N）</div></div>
-<div class="calitem"><div class="d">12月11日(金) 23:59</div><div class="t">アイカツ！アンコール カードホルダーのプレミアムバンダイ受注受付が終了（1BOX単位の販売。予定数に達し次第、早期に受付終了の場合あり）</div></div>
-<div class="calitem"><div class="d">12月2日(水)</div><div class="t">公式NEWS 011（2弾特集）・002（橋本環奈さんコラボ）・010（たまごっちコラボ）が更新され、2弾カードリストが公開（現時点で24枚掲載）。公式NEWS 016で新しい店頭配布キャンペーンも発表</div></div>
-<div class="calitem"><div class="d">12月17日(木)</div><div class="t"><strong>『アイカツ！アンコール』2弾 稼働開始</strong>（公式NEWS 011「２弾特集♪」で発表。キービジュアルは描きおろしの大空あかり）</div></div>
-<div class="calitem"><div class="d">12月19日(土)</div><div class="t"><strong>『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン）開始</strong>（公式NEWS 016。対象カードは EP-041 R レジェンダリーチェックリボン。店の人に声をかけて受け取る形で、1人1枚のみ、なくなり次第終了、一部店舗では実施なし）</div></div>
-<div class="calitem"><div class="d">12月28日(月)</div><div class="t"><strong>ちゃお2027年2月号発売</strong>（820円。付録カードは EP-076 N「ピンクパレードベスト&スカート」1枚。公式NEWS 018）</div></div>
+<div class="calitem"><div class="d">11月30日(月)</div><div class="t">予告プロモーションビデオ「登場アイドルの紹介♪第6弾」が公開<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（『アイカツスターズ！』のアイドルたちが登場することを伝える発表。公式NEWS一覧／<a href="https://youtu.be/1i9SozQYvZA" target="_blank" rel="noopener">YouTube動画</a>）</details></div></div>
+<div class="calitem"><div class="d">12月1日(火)〜12月31日(木)</div><div class="t">アイカツ！オフィシャルストア店頭配布キャンペーン<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（秋葉原・京都・名古屋。対象カード EP-039 R／EP-040 R）</details></div></div>
+<div class="calitem"><div class="d">12月10日(木)</div><div class="t">一番くじちょこっと発売<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（1回550円、オンラインは17:00〜。D賞付属カードは EP-023 N〜EP-028 N）</details></div></div>
+<div class="calitem"><div class="d">12月11日(金) 23:59</div><div class="t">アイカツ！アンコール カードホルダーのプレミアムバンダイ受注受付が終了<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（1BOX単位の販売。予定数に達し次第、早期に受付終了の場合あり）</details></div></div>
+<div class="calitem"><div class="d">12月2日(水)</div><div class="t">公式NEWS 011（2弾特集）・002（橋本環奈さんコラボ）・010（たまごっちコラボ）が更新され、2弾カードリストが公開<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（現時点で24枚掲載）。公式NEWS 016で新しい店頭配布キャンペーンも発表</details></div></div>
+<div class="calitem"><div class="d">12月17日(木)</div><div class="t"><strong>『アイカツ！アンコール』2弾 稼働開始</strong><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（公式NEWS 011「２弾特集♪」で発表。キービジュアルは描きおろしの大空あかり）</details></div></div>
+<div class="calitem"><div class="d">12月19日(土)</div><div class="t"><strong>『レジェンダリーチェックリボン』プレゼントキャンペーン（2弾店頭配布キャンペーン）開始</strong><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（公式NEWS 016。対象カードは EP-041 R レジェンダリーチェックリボン。店の人に声をかけて受け取る形で、1人1枚のみ、なくなり次第終了、一部店舗では実施なし）</details></div></div>
+<div class="calitem"><div class="d">12月28日(月)</div><div class="t"><strong>ちゃお2027年2月号発売</strong><details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（820円。付録カードは EP-076 N「ピンクパレードベスト&スカート」1枚。公式NEWS 018）</details></div></div>
 <div class="calitem"><div class="d">2027年1月18日(月)</div><div class="t">Lil'Carry パフュームハンド発売（1,430円）</div></div>
 <div class="calitem"><div class="d">2027年1月24日(日)</div><div class="t">アイカツ！スタイル購入特典期間の終了（23:59まで）</div></div>
-<div class="calitem"><div class="d">2027年2月末</div><div class="t">アイカツ！アンコール ドレスアップコレクション発売（330円、1パック3枚入り、全51種収録予定）</div></div>
+<div class="calitem"><div class="d">2027年2月末</div><div class="t">アイカツ！アンコール ドレスアップコレクション発売<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（330円、1パック3枚入り、全51種収録予定）</details></div></div>
 <div class="calitem"><div class="d">2027年3月</div><div class="t">入学セット2次受付分の発送／一番くじダブルチャンス期間は3月末日まで</div></div>
-<div class="calitem"><div class="d">2027年4月下旬</div><div class="t">アイカツ！アンコール カードホルダー発売予定（1個605円。カードホルダー1個＋オリジナルデザインのカード1枚、全8種のブラインドパッケージ）</div></div>
+<div class="calitem"><div class="d">2027年4月下旬</div><div class="t">アイカツ！アンコール カードホルダー発売予定<details class="fx"><summary class="fx-sum fx-sum-sm"><span class="fx-sum-label">詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>（1個605円。カードホルダー1個＋オリジナルデザインのカード1枚、全8種のブラインドパッケージ）</details></div></div>
 </div>
 
-<div class="unknown">
-<h3>まだ公式に分かっていないこと（未確認事項）</h3>
+<details class="unknown fx">
+<summary class="fx-sumline"><h3>まだ公式に分かっていないこと（未確認事項）</h3><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <ul>
 <li>「きかんげんていライブ！」の<strong>新しい開催日程</strong>：公式1弾特集が「未定」としたまま、11月5日時点で続報なし。実際にモードが稼働しているか否かも公式文面からは断定できません。</li>
 <li><strong>第2弾の収録内容の全容</strong>：稼働日は2026年12月17日(木)と発表されました。キービジュアル（描きおろしの大空あかり）や登場アイドル（有栖川おとめ）などは公式NEWS 011「２弾特集♪」で紹介され、2026年12月2日には2弾カードリストが公開されて現時点で24枚が掲載されていますが、収録カードなどの全容は順次公開されている段階です。</li>
@@ -961,10 +1078,10 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li><strong>入学セットの内容内訳と1次分の発送月</strong>：プレミアムバンダイの商品詳細ページがアクセス拒否（403）となり開けませんでした。価格7,260円、予約開始日（1次：10月7日／2次・2027年3月発送分：10月9日）は公式通販の一覧・新着情報で確認済みです。</li>
 <li>セブン‐イレブンキャンペーンの<strong>公式ページURL</strong>：本文（期間・条件）は検索結果で確認できましたが、URLが残らなかったためメディア出典で記載しています。</li>
 </ul>
-</div>
+</details>
 
-<div class="disclaimer" role="note">
-<h2>このページについて（注意書き）</h2>
+<details class="disclaimer fx" role="note">
+<summary class="fx-sumline"><h2>このページについて（注意書き）</h2><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p><strong>このページは、株式会社バンダイをはじめとする公式とは関係のない、個人による非公式のまとめです。</strong>公式サイト・公式発表の代わりになるものではありません。</p>
 <ul>
 <li>『アイカツ！』『アイカツ！アンコール』および関連する作品名・商品名・カード名などの権利は、株式会社バンダイおよび各権利者に帰属します。</li>
@@ -973,7 +1090,7 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li>情報は調査時点のもので、その後変更・終了している場合があります。実際に店舗へ行く前や購入・参加の前には、必ず<a href="https://dcd.aikatsu.com/encore/" target="_blank" rel="noopener">公式サイト</a>と各店舗の案内で最新の内容をご確認ください。このページの情報をもとにした行動で生じた結果については、責任を負いかねます。</li>
 <li>内容について権利者から修正・削除の求めがあった場合は、速やかに対応します。</li>
 </ul>
-</div>
+</details>
 
 <footer>
 <h2>主な出典（2026年11月5日閲覧）</h2>
@@ -985,7 +1102,9 @@ td .maplink{font-size:12.5px;font-weight:700;white-space:nowrap}
 <li>公式 取扱店舗一覧（稼働場所、広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認）：<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=34&p=1" target="_blank" rel="noopener">広島県 p=1</a>・<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=34&p=2" target="_blank" rel="noopener">p=2</a>・<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=34&p=3" target="_blank" rel="noopener">p=3</a>／<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=35&p=1" target="_blank" rel="noopener">山口県 p=1</a>・<a href="https://dcd.aikatsu.com/encore/shoplist/list.php?pref=35&p=2" target="_blank" rel="noopener">p=2</a></li>
 <li>メディア：<a href="https://www.inside-games.jp/article/2026/10/09/189009.html" target="_blank" rel="noopener">インサイド（カード切れ）</a>／<a href="https://www.famitsu.com/article/202610/90353" target="_blank" rel="noopener">ファミ通（稼働開始）</a>／<a href="https://premium.gamepedia.jp/hobby/archives/270190" target="_blank" rel="noopener">premium.gamepedia（セブン‐イレブン）</a></li>
 </ul>
+<details class="fx foot-fold"><summary class="fx-sum"><span class="fx-sum-label">調査時点・出典について詳しく見る</span><span class="fx-toggle" aria-hidden="true"><span class="label-open">開く</span><span class="label-close">閉じる</span><span class="arrow">▼</span></span></summary>
 <p>このページは2026年11月5日時点の調査結果をまとめたものです。ただし稼働場所（広島・山口）は公式サイトの取扱店舗一覧で確認した内容です。広島県は2026年12月6日13:33ごろ、山口県は2026年12月5日12:03ごろに確認し、広島県は30店・37台、山口県は10店・14台、広島・山口の合計は40店舗・51台です。市町村別は、広島県が広島市18店・三原市3店・呉市1店・尾道市1店・廿日市市2店・東広島市3店・安芸郡府中町2店（福山市は0店）、山口県が下松市2店・下関市1店・光市1店・周南市1店・宇部市1店・山陽小野田市1店・柳井市1店・防府市2店（山口市は0店）です。公式の表示形式は台ごとの状態表示（オフライン／排出されるカード：1弾／排出されるカード：-／カード切れ停止中）で、確認時点では「排出されるカード：1弾」と表示された台は合計10台、「排出されるカード：-」と表示された台は1台、「カード切れ停止中」と表示された台は1台、それ以外の39台は「オフライン」表示でした。一覧では広島県・山口県とも、オンラインの店から順に並べています。この状態は広島県2026年12月6日13:33ごろ・山口県2026年12月5日12:03ごろ確認時点の公式表示を転記したもので、確認時点の表示で、状態は変わります。行く前に公式で確認してください。最新の開催状況・在庫・稼働台数は公式サイトと各店舗の案内でご確認ください。「SNS」区分の店舗情報は店舗公式Xなどの集約レベルで、全国一律の公式発表ではありません。出典：公式サイトの取扱店舗一覧（広島県）／公式サイト取扱店舗一覧（山口県）</p>
+</details>
 </footer>
 </div>
 
